@@ -1,4 +1,4 @@
-package org.example;
+package messenger.model;
 import java.time.LocalDateTime;
 
 public class Room {
