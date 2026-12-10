@@ -2,6 +2,7 @@ package messenger.model;
 
 import messenger.db.Database;
 import messenger.exception.UsernameTakenException;
+import org.jspecify.annotations.Nullable;
 
 import java.sql.*;
 import java.time.LocalDateTime;
@@ -85,5 +86,19 @@ public class UserDao {
         Timestamp timestamp = resultSet.getTimestamp("created-at");
         LocalDateTime createdAt =  timestamp != null ? timestamp.toLocalDateTime() : null;
         return  new User(id,username,password,createdAt);
+    }
+
+    public User findByUsername(String username) throws SQLException {
+        String sql = "SELECT id, username, password, created_at FROM users WHERE username = ?";
+        try (Connection conn = db.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, username);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        }
+        return null;
     }
 }

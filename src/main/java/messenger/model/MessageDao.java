@@ -17,7 +17,7 @@ public class MessageDao {
     }
 
 
-    public Message SaveRoomMessage(int senderId, int roomId, String text) throws SQLException {
+    public Message saveRoomMessage(int senderId, int roomId, String text) throws SQLException {
         String sql = "Insert into messages(sender_id,room_id,receiver_id,text) values (?,?,null,?)";
         try(Connection connection = db.getConnection();
 

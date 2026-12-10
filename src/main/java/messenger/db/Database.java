@@ -14,6 +14,9 @@ public class Database {
         this.password = password;
     }
 
+    public Database(String messenger) {
+    }
+
     public Connection getConnection() throws  SQLException{
         return DriverManager.getConnection(url,user,password);
     }
