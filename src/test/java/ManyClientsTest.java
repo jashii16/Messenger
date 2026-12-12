@@ -1,6 +1,6 @@
-package messenger.model;
-
 import messenger.db.Database;
+import messenger.model.MessageDao;
+import messenger.model.UserDao;
 import messenger.server.ChatServer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

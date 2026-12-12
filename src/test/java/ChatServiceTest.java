@@ -1,5 +1,5 @@
-package messenger.model;
-
+import messenger.model.ChatService;
+import messenger.model.Recipient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

@@ -14,7 +14,10 @@ public class Database {
         this.password = password;
     }
 
-    public Database(String messenger) {
+    public Database(String dbName) {
+        this.url = "jdbc:mysql://localhost:3306/" + dbName + "?useSSL=false&serverTimezone=UTC";
+        this.user = "root";
+        this.password = "";
     }
 
     public Connection getConnection() throws  SQLException{

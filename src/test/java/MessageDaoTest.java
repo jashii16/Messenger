@@ -1,6 +1,5 @@
-package messenger.model;
-
 import messenger.db.Database;
+import messenger.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

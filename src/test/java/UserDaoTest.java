@@ -1,5 +1,3 @@
-package messenger.model;
-
 import messenger.db.Database;
 import messenger.exception.UsernameTakenException;
 import messenger.model.User;

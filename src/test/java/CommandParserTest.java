@@ -1,6 +1,6 @@
-package messenger.model;
-
 import messenger.exception.InvalidCommandException;
+import messenger.model.Command;
+import messenger.model.CommandParser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

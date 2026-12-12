@@ -1,8 +1,8 @@
 package messenger.model;
 
 import messenger.exception.InvalidCommandException;
+import messenger.model.Command;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class CommandParser {
@@ -12,44 +12,57 @@ public class CommandParser {
             throw new InvalidCommandException("Empty command");
         }
 
-        String trimmed = line.trim();
-        String[] parts = trimmed.split("\\s+");
-        String name = parts[0].toUpperCase();
-        List<String> args = Arrays.asList(Arrays.copyOfRange(parts, 1, parts.length));
+        String[] parts = line.trim().split("\\s+");
+        String cmd = parts[0].toUpperCase();
 
-        validate(name, args, trimmed);
-        return new Command(name, args);
+        if (cmd.equals("REGISTER") || cmd.equals("LOGIN")) {
+            if (parts.length != 3) {
+                throw new InvalidCommandException("Usage: " + cmd + " <username> <password>");
+            }
+            return new Command(cmd, List.of(parts[1], parts[2]));
+        }
+
+        if (cmd.equals("JOIN")) {
+            if (parts.length != 2) {
+                throw new InvalidCommandException("Usage: JOIN <room>");
+            }
+            return new Command(cmd, List.of(parts[1]));
+        }
+
+        if (cmd.equals("HISTORY") || cmd.equals("USERS") || cmd.equals("ROOMS") || cmd.equals("QUIT")) {
+            if (parts.length != 1) {
+                throw new InvalidCommandException("Usage: " + cmd);
+            }
+            return new Command(cmd, List.of());
+        }
+
+        if (cmd.equals("MSG")) {
+            if (parts.length < 2) {
+                throw new InvalidCommandException("Usage: MSG <text>");
+            }
+            String text = joinRest(parts, 1);
+            return new Command(cmd, List.of(text));
+        }
+
+        if (cmd.equals("W")) {
+            if (parts.length < 3) {
+                throw new InvalidCommandException("Usage: W <username> <text>");
+            }
+            String text = joinRest(parts, 2);
+            return new Command(cmd, List.of(parts[1], text));
+        }
+
+        throw new InvalidCommandException("Unknown command: " + cmd);
     }
 
-    private void validate(String name, List<String> args, String rawLine) throws InvalidCommandException {
-        switch (name) {
-            case "LOGIN":
-            case "REGISTER":
-            case "JOIN":
-                if (args.size() != 1) {
-                    throw new InvalidCommandException(name + " requires exactly 1 argument");
-                }
-                break;
-            case "MSG":
-                if (args.isEmpty()) {
-                    throw new InvalidCommandException("MSG requires a message");
-                }
-                break;
-            case "WHISPER":
-                if (args.size() < 2) {
-                    throw new InvalidCommandException("WHISPER requires a username and a message");
-                }
-                break;
-            case "HISTORY":
-            case "USERS":
-            case "ROOMS":
-            case "QUIT":
-                if (!args.isEmpty()) {
-                    throw new InvalidCommandException(name + " takes no arguments");
-                }
-                break;
-            default:
-                throw new InvalidCommandException("Unknown command: " + name);
+    private String joinRest(String[] parts, int start) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = start; i < parts.length; i++) {
+            if (i > start) {
+                sb.append(" ");
+            }
+            sb.append(parts[i]);
         }
+        return sb.toString();
     }
 }

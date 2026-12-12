@@ -1,4 +1,4 @@
-package messenger.client;
+package messenger.model;
 
 import messenger.server.ServerListener;
 
